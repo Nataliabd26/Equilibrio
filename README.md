@@ -70,25 +70,33 @@ ProyectoFinal/
 ├── package.json
 └── README.md
 
+```
+---
+
 ## Privacidad y base de datos
-Por motivos de seguridad y privacidad,**no se incluyen** en este repositorio:
-* El archivo **.env** con claves secretas reales
-* La base de datos local **src/equilibrio.db** con cuentas o registros de prueba.
-Al configurar las variables de entorno y arrancar el servidor en local, SQLite inicializa automáticamente la base de datos y sus tablas (**usuarios**, **planes**, **emociones**).
+
+Por motivos de seguridad y privacidad, **no se incluyen** en este repositorio:
+
+- El archivo **`.env`** con claves secretas reales.
+- La base de datos local **`src/equilibrio.db`** con cuentas o registros de prueba.
+
+Al configurar las variables de entorno y arrancar el servidor en local, SQLite inicializa automáticamente la base de datos y sus tablas (**`usuarios`**, **`planes`**, **`emociones`**).
+
+---
 
 ## Instalación y ejecución en local
-* Clonar el repositorio: 
-```text
-git clone [https://github.com/Nataliabd26/Equilibrio](https://github.com/Nataliabd26/Equilibrio)
+
+- **Clonar el repositorio:**
+
+git clone https://github.com/Nataliabd26/Equilibrio.git
 cd Equilibrio
 
-* Instalar dependencias:
-```text
+- **Instalar dependencias:**
+
 npm install
 
-* Configurar variables de entorno:
-Crea un archivo **.env** en la raíz del proyecto tomando como referencia **.env.example**
+- **Configurar variables de entorno:** crea un archivo **`.env`** en la raíz del proyecto tomando como referencia **`.env.example`**.
 
-* Arrancar el servidor con **node src/app.js**
+- **Arrancar el servidor** con **`node src/app.js`**.
 
-* Abrir la app en el navegador accediento a la url que aparezca en la terminal (*http://localhost:3000*), crea una cuenta desde **Iniciar sesión** y empieza a gestionar tus **tareas** y **emociones**.
+- **Abrir la app en el navegador** accediendo a la URL que aparezca en la terminal (*http://localhost:3000*), crea una cuenta desde **Iniciar sesión** y empieza a gestionar tus **tareas** y **emociones**.
