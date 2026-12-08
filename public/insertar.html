@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Insertar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-requiere-auth="true">
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="index.html" class="nav-privado">Inicio</a> |
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a> |
+            <a href="insertar.html" class="nav-privado">Insertar</a> |
+            <a href="actualizar.html" class="nav-privado">Actualizar</a> |
+            <a href="borrar.html" class="nav-privado">Borrar</a>
+        </span>
+
+        <!-- Acceso a login si no hay sesión -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login" style="display: none;">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <!-- Contenedor del título para alinear "Hola <Nombre>" y "Cerrar sesión" a la derecha -->
+        <div class="header-titulo">
+            <h1>Nuevo Registro</h1>
+            <p class="subtitle">Planifica tu día y libera tu mente</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="contenedor-dos-columnas">
+            <section class="columna">
+                <form id="formPlan" class="tarjeta">
+                    <h2>¿Qué vas a hacer?</h2>
+                    <label for="tareaPlan">Tarea</label>
+                    <input type="text" id="tareaPlan" name="tarea" required>
+                    <label for="fechaHoy">Fecha</label>
+                    <input type="date" name="fecha" id="fechaHoy" required>
+                    <label for="horaPlan">Hora</label>
+                    <input type="time" id="horaPlan" name="hora">
+                    <button type="submit">Guardar Tarea</button>
+                </form>
+            </section>
+            <section class="columna">
+                <form id="formEmocion" class="tarjeta">
+                    <h2>¿Cómo estás hoy?</h2>
+                    <label for="emocionSelect">Emoción</label>
+                    <select id="emocionSelect" name="emocion">
+                        <option value="calma">Calma 🌿</option>
+                        <option value="alegria">Alegría ✨</option>
+                        <option value="estres">Estrés 🔥</option>
+                        <option value="decepcion">Decepción 😔</option>
+                        <option value="enfado">Enfado 😡</option>
+                    </select>
+                    <label for="descEmocion">Mini Diario</label>
+                    <textarea id="descEmocion" name="descripcion" rows="4"></textarea>
+                    <button type="submit">Guardar Emoción</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>
+
+    <!-- Comprueba la sesión antes de permitir insertar registros -->
+    <script src="js/auth.js"></script>
+    <script src="js/insertar.js"></script>
+
+</body>
+</html>

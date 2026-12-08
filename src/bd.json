@@ -1,0 +1,42 @@
+{
+  "planes": [
+    {
+      "id": 1,
+      "tarea": "Revisión del proyecto Equilibrio",
+      "fecha": "2026-02-10",
+      "hora": "22:00"
+    },
+    {
+      "id": 2,
+      "tarea": "Sesión de meditación guiada",
+      "fecha": "2026-02-10",
+      "hora": "19:30"
+    },
+    {
+      "tarea": "Prueba",
+      "fecha": "2026-02-09",
+      "hora": "22:30",
+      "id": 3
+    }
+  ],
+  "emociones": [
+    {
+      "id": 2,
+      "fecha": "2026-02-05",
+      "emocion": "estres",
+      "descripcion": "Hoy he avanzado mucho con el código del backend y todo está empezando a encajar. mocho"
+    },
+    {
+      "emocion": "alegria",
+      "descripcion": "En el día de hoy he avanzado mucho con la app Equilibrio. Estoy muy orgullosa de lo funcional y bonita que se ve",
+      "fecha": "2026-02-04",
+      "id": 3
+    },
+    {
+      "emocion": "calma",
+      "descripcion": "pues hoy ha sido un buen día",
+      "fecha": "2026-02-09",
+      "id": 4
+    }
+  ]
+}

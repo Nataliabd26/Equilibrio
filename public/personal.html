@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Mi Espacio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-requiere-auth="true">
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a>
+        </span>
+
+        <!-- Acceso a login si no hay sesión -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login" style="display: none;">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <div class="header-titulo">
+            <h1>Mi Espacio Personal</h1>
+            <p class="subtitle">Un resumen de tu equilibrio actual</p>
+            <!-- Botón Insertar en la zona marcada bajo el subtítulo -->
+            <div class="barra-accion-personal">
+                <button type="button" id="btnAbrirInsertar" class="btn-insertar-personal">+ Insertar</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Panel desplegable para añadir una tarea o una nota de diario -->
+        <section id="panelInsertarPersonal" class="tarjeta" style="display: none;">
+            <h2>Nuevo Registro</h2>
+            <div class="contenedor-dos-columnas">
+                <form id="formPlanPersonal" class="columna" style="box-shadow: none; padding: 16px; margin-bottom: 0;">
+                    <h2>Añadir Tarea</h2>
+                    <label for="tareaPersonal">Tarea</label>
+                    <input type="text" id="tareaPersonal" name="tarea" placeholder="Ej: Salir a caminar" required>
+
+                    <label for="fechaPlanPersonal">Fecha</label>
+                    <input type="date" id="fechaPlanPersonal" name="fecha" required>
+
+                    <label for="horaPlanPersonal">Hora</label>
+                    <input type="time" id="horaPlanPersonal" name="hora">
+
+                    <button type="submit">Guardar Tarea</button>
+                </form>
+
+                <form id="formEmocionPersonal" class="columna" style="box-shadow: none; padding: 16px; margin-bottom: 0;">
+                    <h2>Añadir Nota al Diario</h2>
+                    <label for="emocionPersonal">Emoción</label>
+                    <select id="emocionPersonal" name="emocion">
+                        <option value="calma">Calma 🌿</option>
+                        <option value="alegria">Alegría ✨</option>
+                        <option value="cansancio">Cansancio ☁️</option>
+                        <option value="estres">Estrés 🔥</option>
+                        <option value="gratitud">Gratitud 🙏</option>
+                        <option value="decepcion">Decepción 😔</option>
+                        <option value="enfado">Enfado 😡</option>
+                    </select>
+
+                    <label for="descEmocionPersonal">Mini Diario</label>
+                    <textarea id="descEmocionPersonal" name="descripcion" rows="3" placeholder="¿Cómo te sientes hoy?"></textarea>
+
+                    <button type="submit">Guardar Nota</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="resumen-rapido" style="text-align: center;">
+            <div id="stats-container" style="display: flex; justify-content: space-around;">
+                <div>
+                    <h3 id="count-planes">0</h3>
+                    <p>Tareas en agenda</p>
+                </div>
+                <div>
+                    <h3 id="last-vibe">--</h3>
+                    <p>Último estado</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="contenedor-dos-columnas">
+            <section class="columna">
+                <h2>Próximas Tareas</h2>
+                <div id="lista-planes-personal"></div>
+            </section>
+            <section class="columna">
+                <h2>Tu Diario</h2>
+                <div id="lista-emociones-personal"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>
+
+    <!-- Verificación de sesión antes de cargar los datos personales -->
+    <script src="js/auth.js"></script>
+    <script src="js/personal.js"></script>
+
+</body>
+</html>

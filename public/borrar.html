@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Borrar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-requiere-auth="true">
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="index.html" class="nav-privado">Inicio</a> |
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a> |
+            <a href="insertar.html" class="nav-privado">Insertar</a> |
+            <a href="actualizar.html" class="nav-privado">Actualizar</a> |
+            <a href="borrar.html" class="nav-privado">Borrar</a>
+        </span>
+
+        <!-- Acceso a login si no hay sesión -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login" style="display: none;">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <!-- Contenedor del título para alinear "Hola <Nombre>" y "Cerrar sesión" a la derecha -->
+        <div class="header-titulo">
+            <h1>Borrar Registros</h1>
+            <p class="subtitle">Elimina tus planes o estados de ánimo</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="tarjeta-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>ID</th>
+                        <th>Info</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="listaBorrar"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>
+
+    <!-- Comprueba la sesión antes de ejecutar la lógica de borrado -->
+    <script src="js/auth.js"></script>
+    <script src="js/borrar.js"></script>
+
+</body>
+</html>

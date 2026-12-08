@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles únicamente cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="index.html" class="nav-privado">Inicio</a> |
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a> |
+            <a href="insertar.html" class="nav-privado">Insertar</a> |
+            <a href="actualizar.html" class="nav-privado">Actualizar</a> |
+            <a href="borrar.html" class="nav-privado">Borrar</a>
+        </span>
+
+        <!-- Acceso a login cuando no hay sesión iniciada -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <!-- Contenedor del título para que auth.js pueda alinear "Hola <Nombre>" y "Cerrar sesión" a la derecha -->
+        <div class="header-titulo">
+            <h1>Equilibrio - Planificador emocional</h1>
+            <p class="subtitle">Organiza tu vida. Escucha tus emociones.</p>
+        </div>
+    </header>
+
+    <section class="contenedor-arcos">
+        <div class="arco-item">
+            <img src="https://i.pinimg.com/736x/66/d5/c9/66d5c980319a163025810e476e44c7ee.jpg" alt="Planner">
+            <span>PLANIFICAR</span>
+        </div>
+        <div class="arco-item">
+            <img src="https://i.pinimg.com/736x/96/08/6d/96086d4415f9fd32f2dd31f010e5ba34.jpg" alt="Growth">
+            <span>CRECER</span>
+        </div>
+        <div class="arco-item">
+            <img src="https://i.pinimg.com/736x/2d/0c/97/2d0c972d4064cd2eb0bbb4c933613057.jpg" alt="Life">
+            <span>VIDA</span>
+        </div>
+        <div class="arco-item">
+            <img src="https://i.pinimg.com/736x/1a/06/8c/1a068caaaa8111c461faac4f26ddf02d.jpg" alt="Wellness">
+            <span>BIENESTAR</span>
+        </div>
+    </section>
+
+    <main>
+        <article class="tarjeta">
+            <h2>¿Qué es Equilibrio?</h2>
+            <p>
+                Equilibrio es una aplicación web que te ayuda a organizar tu día a día 
+                mientras registras cómo te sientes. Su objetivo es fomentar un equilibrio real entre 
+                productividad y bienestar emocional, ayudando a tomar conciencia de hábitos, emociones 
+                y rutinas.
+            </p>
+            <br>
+            <p>
+                A través del menú superior, puedes añadir nuevos registros, buscar momentos específicos, 
+                actualizar datos previos o, si lo necesitas, eliminar aquellos registros 
+                que ya no desees conservar para mantener tu diario limpio y organizado.
+            </p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>
+
+    <!-- Comprueba el estado de sesión y ajusta el menú o el saludo del header -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

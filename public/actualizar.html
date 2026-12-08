@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Actualizar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-requiere-auth="true">
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="index.html" class="nav-privado">Inicio</a> |
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a> |
+            <a href="insertar.html" class="nav-privado">Insertar</a> |
+            <a href="actualizar.html" class="nav-privado">Actualizar</a> |
+            <a href="borrar.html" class="nav-privado">Borrar</a>
+        </span>
+
+        <!-- Acceso a login si no hay sesión -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login" style="display: none;">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <!-- Contenedor del título para alinear "Hola <Nombre>" y "Cerrar sesión" a la derecha -->
+        <div class="header-titulo">
+            <h1>Actualizar Registros</h1>
+            <p class="subtitle">Modifica tus planes o estados de ánimo</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="tarjeta-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>ID</th>
+                        <th>Info</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="listaActualizar">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Selecciona qué editar</h2>
+            <label for="tipoActualizar">Tipo:</label>
+            <select id="tipoActualizar">
+                <option value="planes">Plan</option>
+                <option value="emociones">Emoción</option>
+            </select>
+            <label for="idActualizar">ID del registro:</label>
+            <input type="number" id="idActualizar" placeholder="Ej: 1">
+            <button type="button" id="btnCargar">Cargar Datos para Editar</button>
+        </section>
+
+        <form id="formEdit" class="tarjeta" style="display:none;">
+            <h2>Editando Registro</h2>
+            <div id="contenedorInputs"></div>
+            <button type="submit">Guardar Cambios</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>>
+
+    <!-- Comprueba la sesión antes de cargar y editar registros -->
+    <script src="js/auth.js"></script>
+    <script src="js/actualizar.js"></script>
+</body>
+</html>

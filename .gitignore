@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+src/equilibrio.db
+src/equilibrio.db-wal
+src/equilibrio.db-shm
+.DS_Store

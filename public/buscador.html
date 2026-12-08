@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio - Buscador</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-requiere-auth="true">
+
+    <nav id="navPrincipal">
+        <!-- Enlaces privados: visibles cuando el usuario tiene sesión activa -->
+        <span id="enlacesPrivados" style="display: none;">
+            <a href="personal.html" class="nav-privado">Personal</a> |
+            <a href="buscador.html" class="nav-privado">Buscador</a>
+        </span>
+
+        <!-- Acceso a login si no hay sesión -->
+        <a href="login.html" id="btnIrLogin" class="btn-nav-login" style="display: none;">Iniciar sesión</a>
+    </nav>
+
+    <header>
+        <!-- Contenedor del título para alinear "Hola <Nombre>" y "Cerrar sesión" a la derecha -->
+        <div class="header-titulo">
+            <h1>Buscar Registros</h1>
+            <p class="subtitle">Busca tus planes o estados de ánimo</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="tarjeta">
+            <form id="formBusqueda">
+                <label for="inputBusqueda">Buscar por palabra clave:</label>
+                <input type="text" id="inputBusqueda" placeholder="Ej: Yoga, Calma...">
+                <button type="submit">Buscar ahora</button>
+            </form>
+        </section>
+        <section class="tarjeta-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Fecha</th>
+                        <th>Contenido</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Equilibrio - Node.js &amp; Express</p>
+    </footer>
+
+    <!-- Comprueba la sesión antes de cargar y buscar registros -->
+    <script src="js/auth.js"></script>
+    <script src="js/buscador.js"></script>
+</body>
+</html>

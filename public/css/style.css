@@ -1,0 +1,473 @@
+/* ============================================================
+1. VARIABLES Y CONFIGURACIÓN (estilo cozy/minimalista)
+   ============================================================ */
+:root {
+    --fondo: #FDFBFA;
+    --acento: #B1D4D0;   /* Verde agua */
+    --texto: #4F5141;    /* Verde oliva oscuro */
+    --bordes: #ebeae9;   /* Arena suave para bordes */
+    --blanco: #ffffff;
+}
+
+/* Configuración para que el footer se quede al final y texto más legible */
+html {
+    font-size: 18px;
+}
+
+html, body {
+    height: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 1rem;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.65;
+    
+    /* Flexbox aplicado al cuerpo para empujar el footer */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+2. NAVEGACIÓN 
+   ============================================================ */
+nav {
+    background-color: var(--blanco);
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--bordes);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#enlacesPrivados {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: var(--texto);
+    text-decoration: none;
+    margin: 0 18px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--acento);
+}
+
+/* Botón hacia login.html cuando el usuario no ha iniciado sesión */
+.btn-nav-login {
+    position: absolute;
+    right: 32px;
+    margin: 0;
+    background-color: var(--texto);
+    color: var(--blanco) !important;
+    padding: 9px 18px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.btn-nav-login:hover {
+    background-color: var(--acento);
+    color: var(--texto) !important;
+}
+
+/* Bloque a la derecha del todo dentro de navPrincipal sin desplazar el menú centrado */
+.nav-sesion {
+    position: absolute;
+    right: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+/* "Hola <Nombre>" con el color --acento (#B1D4D0) y misma tipografía de nav */
+.saludo-usuario-nav {
+    color: var(--acento);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Botón compacto de cerrar sesión dentro de la barra de navegación */
+.btn-cerrar-sesion-nav {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+/* ============================================================
+3. CABECERA 
+   ============================================================ */
+header {
+    padding: 70px 20px 30px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--texto);
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: var(--acento);
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* ============================================================
+4. SECCIÓN DE ARCOS 
+   ============================================================ */
+.contenedor-arcos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px;
+    flex-wrap: wrap; 
+}
+
+.arco-item {
+    text-align: center;
+    transition: transform 0.4s ease;
+}
+
+.arco-item:hover {
+    transform: translateY(-10px);
+}
+
+.arco-item img {
+    width: 180px;
+    height: 250px;
+    object-fit: cover;
+    /* Redondeado superior estilo arco */
+    border-radius: 100px 100px 0 0; 
+    border: 1px solid var(--bordes);
+    padding: 8px;
+    background: var(--blanco);
+}
+
+.arco-item span {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--texto);
+}
+
+/* ============================================================
+5. TARJETAS, FORMULARIOS Y COLUMNAS 
+   ============================================================ */
+main {
+    flex: 1; /* Empuja el footer hacia abajo */
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Sistema de dos columnas para Plan / Emoción */
+.contenedor-dos-columnas {
+    display: flex;
+    flex-wrap: wrap; /* Técnica Column Drop  */
+    gap: 30px;
+    justify-content: center;
+}
+
+.columna {
+    flex: 1 1 420px; /* Base de 420px, crece para llenar el ancho */
+    min-width: 300px;
+}
+
+h2 {
+    font-size: 1.35rem;
+    margin: 0px 0 20px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+}
+
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background-color: var(--acento);
+    margin-right: 12px;
+}
+
+.tarjeta, form {
+    background: var(--blanco);
+    padding: 28px;
+    border-radius: 4px;
+    border: 1px solid var(--bordes);
+    box-shadow: 4px 4px 0px var(--acento);
+    margin-bottom: 24px;
+}
+
+.tarjeta p,
+.tarjeta small {
+    font-size: 1rem;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border: 1px solid var(--bordes);
+    background-color: #FAFAFA;
+    color: var(--texto);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: none;
+    min-height: 100px;
+}
+
+/* Estilo para los selectores*/
+select {
+    cursor: pointer;
+    background-color: #FAFAFA;
+}
+
+button {
+    background-color: var(--texto);
+    color: var(--blanco);
+    border: none;
+    padding: 15px 20px;
+    width: 100%;
+    margin-top: 24px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: var(--acento);
+    color: var(--texto);
+}
+
+/* ============================================================
+6. GRID DE REGISTROS Y TABLAS
+   ============================================================ */
+.contenedor-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.vibe-card {
+    flex: 1 1 280px;
+    background: var(--blanco);
+    padding: 20px;
+    border: 1px solid var(--bordes);
+    border-top: 3px solid var(--acento);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid var(--acento);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #F0F0F0;
+    font-size: 1rem;
+}
+
+/* Ajuste para botones pequeños dentro de tablas (Borrar/Editar) */
+td button {
+    width: auto;
+    padding: 6px 14px;
+    margin-top: 0;
+    font-size: 0.75rem;
+}
+
+.tag-emocion {
+    background-color: var(--acento);
+    color: var(--texto);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+7. SECCIÓN PERSONAL (Resumen Rápido, Botón Insertar y Acciones)
+   ============================================================ */
+.barra-accion-personal {
+    display: flex;
+    justify-content: center;
+    margin: 18px 0 28px;
+}
+
+.btn-insertar-personal {
+    width: auto;
+    margin-top: 0;
+    padding: 12px 28px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    border-radius: 4px;
+}
+
+#stats-container h3 {
+    font-size: 2.8rem;
+    color: var(--acento);
+    font-weight: 300;
+    margin-bottom: 6px;
+}
+
+#stats-container p {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    color: var(--texto);
+}
+
+/* Tarjeta con contenido a la izquierda e iconos de lápiz y papelera a la derecha */
+.item-personal {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+}
+
+.item-personal-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-personal-acciones {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-icono-accion {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 10px;
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--bordes);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-icono-accion:hover {
+    background-color: var(--acento);
+    border-color: var(--acento);
+    color: var(--texto);
+}
+
+.btn-icono-borrar:hover {
+    background-color: #f3d6d8;
+    border-color: #c97a7e;
+    color: #7c2d32;
+}
+
+.panel-edicion-inline {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--bordes);
+}
+
+.acciones-inline {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.acciones-inline button {
+    margin-top: 0;
+    padding: 11px 16px;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--bordes);
+}
+
+.btn-secundario:hover {
+    background-color: var(--bordes);
+    color: var(--texto);
+}
+
+/* ============================================================
+8. FOOTER (Fijado abajo y con visibilidad)
+   ============================================================ */
+footer {
+    background-color: var(--bordes);
+    color: var(--texto);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-top: auto;
+    border-top: 1px solid rgba(79, 81, 65, 0.1);
+}
+
+footer p {
+    font-weight: 500;
+}
